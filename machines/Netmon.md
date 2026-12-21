@@ -4,7 +4,7 @@
 | --- | --- |
 | **Plateforme** | HackTheBox |
 | **OS** | Windows Server 2016 Standard |
-| **Difficulté** | Easy |
+| **Difficulté** | 🟢 Easy |
 | **Date** | 2026-09-27 |
 | **Vecteur** | Fuite de config (FTP) → dérivation de mot de passe → injection de commande PRTG |
 | **CVE** | CVE-2018-9276 |

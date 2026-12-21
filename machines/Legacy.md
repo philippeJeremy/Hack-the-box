@@ -4,7 +4,7 @@
 | --- | --- |
 | **Plateforme** | HackTheBox |
 | **OS** | Windows XP SP3 |
-| **Difficulté** | Easy |
+| **Difficulté** | 🟢 Easy |
 | **Date** | 2026-09-26 |
 | **Vecteur** | Débordement de pile via le service Server SMB |
 | **CVE** | CVE-2008-4250 (MS08-067) |

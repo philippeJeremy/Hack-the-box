@@ -4,7 +4,7 @@
 | --- | --- |
 | **Plateforme** | HackTheBox |
 | **OS** | Windows 7 Professional SP1 |
-| **Difficulté** | Easy |
+| **Difficulté** | 🟢 Easy |
 | **Date** | 2026-09-26 |
 | **Vecteur** | Débordement mémoire noyau via SMBv1 (EternalBlue) |
 | **CVE** | CVE-2017-0143 (MS17-010) |

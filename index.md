@@ -1,157 +1,110 @@
-# Cheatsheets — Index
+# Index des fiches et des cours
 
-Aide-mémoires opérationnels pour le parcours pentest (Red & Blue Team). Une fiche par outil/thème, à garder dans le dépôt `pentest-notes`. Chaque fiche suit le même plan : commandes → recettes → **côté défense** → **à savoir expliquer à l'oral**.
+Cette page sert à **retrouver vite la bonne fiche**. Les write-ups des machines sont listés dans le [README](README.md#machines).
 
-> ⚠️ **Rappel légal (vaut pour toutes les fiches).** N'attaque que **tes labs** et les **plateformes autorisées** (TryHackMe, HackTheBox, PortSwigger Academy, Root-Me). Hors cadre contractuel écrit, un test d'intrusion est une infraction — **art. 323-1 du Code pénal**. En mission : autorisation écrite, périmètre défini, tout tracé et horodaté, mécanismes posés retirés en fin de test.
+- **`outils/`** : le *comment*. Une fiche par outil ou technique, avec les commandes prêtes à copier, des recettes, la remédiation et ce qu'il faut savoir expliquer à l'oral.
+- **`cours/`** : le *pourquoi*. Un module par grand sujet, à lire au calme. Sommaire : [`cours/index.md`](cours/index.md).
 
----
-
-## Les fiches par phase
-
-| # | Fiche | Phase | Module(s) | En une ligne |
-| --- | --- | --- | --- | --- |
-| 1 | [nmap](outils/nmap.md) | Reconnaissance | 1–2 | Découverte d'hôtes, scan de ports/services, NSE |
-| 2 | [smb](outils/smb.md) | Recon / AD | 2, 5 | Énumération SMB (NetExec), partages, PtH, relais NTLM |
-| 3 | [gobuster](outils/gobuster.md) | Web / Recon | 3 | Brute-force dossiers, vhosts, sous-domaines DNS |
-| 4 | [burp](outils/burp.md) | Web | 3 | Proxy, Repeater, Intruder, OWASP Top 10 |
-| 5 | [searchsploit](outils/searchsploit.md) | Exploitation | 4 | Trouver, lire et adapter un exploit public |
-| 6 | [metasploit](outils/metasploit.md) | Exploitation | 4 | Framework, msfvenom, Meterpreter, pivot |
-| 7 | [reverse-shells](outils/reverse-shells.md) | Exploitation | 4 | One-liners reverse/bind, stabilisation TTY |
-| 8 | [impacket](outils/impacket.md) | Exploitation / AD | 4, 5 | Exécution distante, secretsdump, Kerberos, relais |
-| 9 | [bloodhound](outils/bloodhound.md) | Active Directory | 5 | Cartographie AD, chemins d'attaque, Cypher |
-| 10 | [ad-attacks](outils/ad-attacks.md) | Active Directory | 5 | Kerberoasting, AS-REP, DCSync, ADCS + remédiation |
-| 11 | [ad-memo](outils/ad-memo.md) | Active Directory | 5 | **Mémo commandes AD consolidé** : toute la chaîne, prêt à copier |
-| 12 | [linux-privesc](outils/linux-privesc.md) | Élévation | 6 | Checklist Linux : sudo, SUID, cron, capabilities |
-| 13 | [windows-privesc](outils/windows-privesc.md) | Élévation | 6 | Checklist Windows : jeton, services, tâches |
-| 14 | [gtfobins](outils/gtfobins.md) | Élévation | 6 | Binaires détournables (sudo/SUID/capabilities) |
-| 15 | [lire-peas](outils/lire-peas.md) | Élévation | 6 | Lire la sortie linPEAS / winPEAS sans se noyer |
-| 16 | [hashcat](outils/hashcat.md) | Cassage | 4, 5 | Modes, règles, masques — casse ce qu'on récupère |
-| 17 | [file-transfer](outils/file-transfer.md) | Transverse | 4, 6 | Déposer un outil / exfiltrer : HTTP, SMB, certutil, nc, scp |
-| 18 | [commandes-utiles](outils/commandes-utiles.md) | Transverse | tous | Réflexes Linux & Windows : chercher un fichier, lire, réseau, droits |
-| 19 | [citrix](outils/citrix.md) | Accès / Breakout | — | Énumération et breakout d'environnement Citrix |
-| 20 | [kubernetes](outils/kubernetes.md) | Cloud / Conteneurs | — | Énumération et abus d'un cluster k8s |
-| 21 | [rhel-idm](outils/rhel-idm.md) | AD / IDM Linux | 5 | FreeIPA / Red Hat IdM : l'équivalent AD côté Linux |
-| 22 | [wazuh-sysmon](outils/wazuh-sysmon.md) | Blue Team | 9 | Lab SIEM maison : détecter tes propres attaques (Purple Team) |
-| 23 | [ldap-shell](outils/ldap-shell.md) | Active Directory | 5 | Pass-the-Cert & relais LDAP : réécrire l'annuaire (groupes, RBCD, ACL) |
-| 24 | [jenkins](outils/jenkins.md) | Web / CI | 3–4 | CVE-2024-23897 (lecture de fichiers), Script Console, déchiffrement des secrets |
-| 25 | [sqlmap](outils/sqlmap.md) | Web | 3 | Injection SQL automatisée : détection, dump, CSRF, --os-shell |
-| 26 | [pivoting](outils/pivoting.md) | Mouvement latéral | 9 | Tunnels SSH, SOCKS, proxychains, chisel, ligolo-ng |
-| 27 | [mysql-udf](outils/mysql-udf.md) | Élévation / Web | 4, 6 | `root` MySQL + `FILE` → UDF `sys_eval` → RCE aux droits du service |
-| 28 | [kiosk-breakout](outils/kiosk-breakout.md) | Accès / Breakout | — | Sortir d'un kiosque Windows / RDP bridé (dialogue `Ctrl+O` → cmd.exe) |
-| 29 | [telnetd-login-injection](outils/telnetd-login-injection.md) | Élévation | 6 | telnetd + `login -f` : injection d'argument (CVE-2026-24061) → root sans mdp |
-
-> Chemins relatifs depuis la racine du dépôt. Les fiches machines (`machines/`) pointent vers `../outils/<fiche>.md`.
+> ⚠️ Uniquement sur des labs et des plateformes autorisées (HackTheBox, TryHackMe, Root-Me, PortSwigger Academy). En mission : autorisation écrite, périmètre défini, actions tracées. Sinon, art. 323-1 du Code pénal.
 
 ---
 
-## Progression — machines HackTheBox
+## Les fiches outils, par phase
 
-Une note par machine dans `machines/`, à partir du modèle [`machines/_TEMPLATE.md`](machines/_TEMPLATE.md).
-Toutes les machines ci-dessous sont **retirées** (retired) : write-ups disponibles, cadre 100 % légal.
+### 1. Reconnaissance et énumération
 
-### ✅ Faites
+| Fiche | En une ligne | Cours |
+| --- | --- | --- |
+| [nmap](outils/nmap.md) | Découverte d'hôtes, scan de ports et de services, scripts NSE | 1, 2 |
+| [smb](outils/smb.md) | Énumération SMB avec NetExec, partages, pass-the-hash, relais NTLM | 2, 5 |
+| [gobuster](outils/gobuster.md) | Brute force de dossiers, vhosts et sous-domaines | 2, 3 |
 
-**Bloc 1 — « 1 CVE = root direct » (prise de contact)**
+### 2. Web
 
-| Machine | OS | Diff. | Vecteur | Ce que ça a musclé |
-| --- | --- | --- | --- | --- |
-| [Lame](machines/Lame.md) | Linux | 🟢 Easy | Samba usermap → root | 1 CVE = root direct |
-| [Legacy](machines/Legacy.md) | Windows | 🟢 Easy | MS17-010 / MS08-067 → SYSTEM | 1 CVE mémoire = SYSTEM |
-| [Blue](machines/Blue.md) | Windows | 🟢 Easy | EternalBlue (MS17-010) → SYSTEM | 1 CVE mémoire = SYSTEM |
-| [Netmon](machines/Netmon.md) | Windows | 🟢 Easy | FTP leak → PRTG RCE (CVE-2018-9276) | 1re **chaîne** logique |
+| Fiche | En une ligne | Cours |
+| --- | --- | --- |
+| [burp](outils/burp.md) | Proxy, Repeater, Intruder, OWASP Top 10 | 3 |
+| [sqlmap](outils/sqlmap.md) | Injection SQL automatisée : détection, dump, CSRF, `--os-shell` | 3 |
+| [jenkins](outils/jenkins.md) | CVE-2024-23897, Script Console, déchiffrement des secrets (vu sur Builder) | 3, 4 |
 
-**Bloc 2 — privesc réelle en deux temps (foothold user → escalade)**
+### 3. Exploitation
 
-| Machine | OS | Diff. | Vecteur | Ce que ça a musclé |
-| --- | --- | --- | --- | --- |
-| [Shocker](machines/Shocker.md) | Linux | 🟢 Easy | Shellshock (CGI) → `sudo perl` (GTFOBins) | 1re privesc Linux réelle |
-| [Optimum](machines/Optimum.md) | Windows | 🟢 Easy | HFS RCE → Potato / MS16-032 | 1re privesc Windows réelle |
-| [Cap](machines/Cap.md) | Linux | 🟢 Easy | IDOR → creds dans un `.pcap` → capability `setuid` | Web (A01) + capabilities |
-| [Connected](machines/Connected.md) | Linux | 🟢 Easy | FreePBX SQLi → RCE asterisk → `modprobe.d` inscriptible | 🟡 **user OK, root en cours** |
+| Fiche | En une ligne | Cours |
+| --- | --- | --- |
+| [searchsploit](outils/searchsploit.md) | Trouver, lire et adapter un exploit public | 4 |
+| [metasploit](outils/metasploit.md) | Framework, msfvenom, Meterpreter, pivot | 4 |
+| [reverse-shells](outils/reverse-shells.md) | One-liners reverse et bind, stabilisation du TTY | 4 |
+| [impacket](outils/impacket.md) | Exécution distante, secretsdump, Kerberos, relais | 4, 5 |
+| [hashcat](outils/hashcat.md) | Modes, règles, masques : casser ce qu'on récupère | 4, 5 |
 
-**Bloc 3 — Active Directory (cœur du poste visé)**
+### 4. Active Directory
 
-| Machine | OS | Diff. | Vecteur | Ce que ça a musclé |
-| --- | --- | --- | --- | --- |
-| [Forest](machines/Forest.md) | Windows | 🟢 Easy | AS-REP roast → BloodHound → DCSync | 1re compromission **AD** |
-| [Sauna](machines/Sauna.md) | Windows | 🟢 Easy | AS-REP → creds autologon → DCSync | 2e chaîne AD complète |
-| [Active](machines/Active.md) | Windows | 🟢 Easy | GPP `cpassword` → Kerberoast du compte admin (SPN) | GPP + Kerberoasting |
-| [Support](machines/Support.md) | Windows | 🟢 Easy | LDAP info leak (`.exe` .NET) → RBCD → admin | Décompilation + RBCD |
-| [Timelapse](machines/Timelapse.md) | Windows | 🟢 Easy | `.pfx` cracké → WinRM par certificat → lecture **LAPS** | Cert auth + LAPS |
-| [Cascade](machines/Cascade.md) | Windows | 🟡 Medium | LDAP leak → déchiffrement `.NET` (XOR) → AD Recycle Bin | Reversing + Recycle Bin |
-| [Resolute](machines/Resolute.md) | Windows | 🟡 Medium | Password spray → creds dans des notes → **DnsAdmins** (DLL) → SYSTEM | DnsAdmins → SYSTEM |
-| [Certified](machines/Certified.md) | Windows | 🟡 Medium | Chaîne ACL (owner→DACL→shadow creds) → ADCS **ESC9** | ACL abuse + ADCS ESC9 |
-| [Escape](machines/Escape.md) | Windows | 🟡 Medium | Coercition MSSQL (`xp_dirtree`) → NetNTLMv2 → ADCS **ESC1** | 1re box ADCS complète |
-| [Blackfield](machines/Blackfield.md) | Windows | 🔴 Hard | AS-REP roast → ForceChangePassword → **SeBackupPrivilege** → NTDS | Privilège de backup → DC |
-| [Authority](machines/Authority.md) | Windows | 🟡 Medium | Ansible Vault → rogue LDAP → compte machine → ESC1 → **Pass-the-Cert** | ADCS via Schannel / ldap-shell |
+| Fiche | En une ligne | Cours |
+| --- | --- | --- |
+| [bloodhound](outils/bloodhound.md) | Cartographie AD, chemins d'attaque, requêtes Cypher | 5 |
+| [ad-attacks](outils/ad-attacks.md) | Kerberoasting, AS-REP, DCSync, ADCS, avec la remédiation | 5 |
+| [ad-memo](outils/ad-memo.md) | **Mémo AD consolidé** : toute la chaîne de commandes, prête à copier | 5 |
+| [ldap-shell](outils/ldap-shell.md) | Pass-the-Cert et relais LDAP : modifier l'annuaire (groupes, RBCD, ACL) (vu sur Authority) | 5 |
+| [rhel-idm](outils/rhel-idm.md) | FreeIPA / Red Hat IdM, l'équivalent de l'AD côté Linux | 11 |
 
-**Bloc 4 — Web → système (hors AD)**
+### 5. Élévation de privilèges
 
-| Machine | OS | Diff. | Vecteur | Ce que ça a musclé |
-| --- | --- | --- | --- | --- |
-| [Builder](machines/Builder.md) | Linux | 🟡 Medium | Jenkins **CVE-2024-23897** (file read) → bcrypt → Script Console → clé SSH root | CVE web + secrets Jenkins |
-| [Codify](machines/Codify.md) | Linux | 🟢 Easy | Évasion sandbox **vm2** → SQLite/bcrypt → script sudo (**bash glob**) → root | Sandbox escape + glob leak |
-| [Usage](machines/Usage.md) | Linux | 🟢 Easy | SQLi (Laravel) → CVE-2023-24249 upload → `.monitrc` → **sudo 7z wildcard** → clé SSH root | SQLi + wildcard 7z (file read root) |
-| [GreenHorn](machines/GreenHorn.md) | Linux | 🟢 Easy | Gitea source leak → Pluck RCE (CVE-2024-9405) → su junior → **Depix** du PDF pixelisé → root | Git leak + depix de mdp |
-| [Touch](machines/Touch.md) | Windows | 🟡 Medium | API leak (serial=mdp) → login Nexion → RDP → **évasion kiosque** → MySQL `root` → **UDF `sys_eval`** → root.txt | Kiosk breakout + UDF MySQL |
-| [Orion](machines/Orion.md) | Linux | 🟢 Easy | Craft CMS **CVE-2025-32432** (RCE pré-auth) → creds `.env` → crack bcrypt → SSH → **telnetd `login -f` injection** (CVE-2026-24061) | Yii2 object injection + argument injection telnetd |
+| Fiche | En une ligne | Cours |
+| --- | --- | --- |
+| [linux-privesc](outils/linux-privesc.md) | Checklist Linux : sudo, SUID, cron, capabilities | 6 |
+| [windows-privesc](outils/windows-privesc.md) | Checklist Windows : jetons, services, tâches planifiées | 6 |
+| [gtfobins](outils/gtfobins.md) | Binaires détournables via sudo, SUID ou capabilities | 6 |
+| [lire-peas](outils/lire-peas.md) | Lire une sortie linPEAS / winPEAS sans se noyer | 6 |
+| [mysql-udf](outils/mysql-udf.md) | `root` MySQL + privilège `FILE` → UDF `sys_eval` → exécution de commandes (vu sur Touch) | 4, 6 |
+| [telnetd-login-injection](outils/telnetd-login-injection.md) | telnetd + `login -f` : injection d'argument (CVE-2026-24061) → root (vu sur Orion) | 6 |
 
-**Lab local**
+### 6. Post-exploitation et mouvement latéral
 
-| Lab | OS | Vecteur | Livrable |
-| --- | --- | --- | --- |
-| [GOAD](machines/GOAD.md) | Windows (multi) | Lab AD multi-machines, mouvement latéral | Compromission d'un lab AD de A à Z (module 5) |
+| Fiche | En une ligne | Cours |
+| --- | --- | --- |
+| [pivoting](outils/pivoting.md) | Tunnels SSH, SOCKS, proxychains, chisel, ligolo-ng | 7 |
+| [file-transfer](outils/file-transfer.md) | Déposer un outil ou exfiltrer : HTTP, SMB, certutil, nc, scp | 4, 7 |
 
-> **Décompte candidature : ~24 machines avec notes publiables** (+ Connected en cours). Objectif : **30**.
+### 7. Environnements d'entreprise
 
-### 🎯 À faire (skeletons prêts )
+| Fiche | En une ligne | Cours |
+| --- | --- | --- |
+| [citrix](outils/citrix.md) | Énumération et sortie d'un environnement Citrix | 13 |
+| [kiosk-breakout](outils/kiosk-breakout.md) | Sortir d'un kiosque Windows ou d'un RDP bridé (`Ctrl+O` → cmd.exe) (vu sur Touch) | 13 |
+| [kubernetes](outils/kubernetes.md) | Énumération et abus d'un cluster Kubernetes | 12 |
 
-| Machine | OS | Diff. | Vecteur attendu | Ce que ça va muscler |
-| --- | --- | --- | --- | --- |
+### Transverse et défense
 
-> **Règle de progression** : sur chaque machine, dérouler la **checklist privesc AVANT d'exploiter**, chronométrer, et pour chaque étape savoir dire *pourquoi ça marche* (mécanisme + remédiation, pour le rapport).
-
-En parallèle (module 3) : finir les labs **PortSwigger Apprentice**, puis la moitié des **Practitioner**.
+| Fiche | En une ligne | Cours |
+| --- | --- | --- |
+| [commandes-utiles](outils/commandes-utiles.md) | Réflexes Linux et Windows : chercher un fichier, lire, réseau, droits | tous |
+| [wazuh-sysmon](outils/wazuh-sysmon.md) | Lab SIEM maison pour voir la trace de ses propres attaques | 9 |
 
 ---
 
 ## Chaînes de lecture
 
-Les fiches se répondent. Parcours à lire dans l'ordre :
+Les fiches se suivent. Pour un type de test, lire dans cet ordre :
 
-**Chaîne AD (test interne)**
-```
-nmap → smb → bloodhound → ad-attacks → ad-memo → impacket → hashcat
-(découvrir → énumérer → cartographier → attaquer → dérouler les commandes → exécuter/dumper → casser)
-```
-
-**Chaîne exploitation → accès → privesc**
-```
-nmap → searchsploit → metasploit / reverse-shells → lire-peas → privesc (linux|windows + gtfobins)
-```
-
-**Chaîne web**
-```
-nmap → gobuster → burp → sqlmap  (ffuf en complément)
-```
-
-**Transverse (sur toutes les box)**
-```
-commandes-utiles (chercher/lire/réseau/droits) + file-transfer (déposer/exfiltrer)
-```
+| Situation | Enchaînement |
+| --- | --- |
+| Test interne Active Directory | nmap → smb → bloodhound → ad-attacks → ad-memo → impacket → hashcat |
+| Exploitation d'un service | nmap → searchsploit → metasploit ou reverse-shells → lire-peas → linux-privesc ou windows-privesc (+ gtfobins) |
+| Application web | nmap → gobuster → burp → sqlmap |
+| Sur toutes les machines | commandes-utiles + file-transfer |
 
 ---
 
-## À compléter (pistes)
+## Fiches à écrire
 
-- **ffuf.md** — fuzzing web avancé (module 3)
-- **john.md** — extraction de hashes (`*2john`) en complément de hashcat
-- **adcs.md** — fiche dédiée ESC1→ESC16 (pour l'instant couvert par `ad-memo` + Escape/Certified)
-- **wireshark.md** — analyse de trafic (module 1)
-- **mitre-attack.md** — mapping des techniques (module 7, pour le rapport)
+- **ffuf** : fuzzing web avancé (cours 3)
+- **john** : extraction de hashes (`*2john`), en complément de hashcat
+- **adcs** : ESC1 à ESC16 dans une seule fiche (aujourd'hui réparti entre ad-memo, Escape, Certified et Authority)
+- **wireshark** : analyse de trafic (cours 1)
+- **mitre-attack** : correspondance des techniques pour le rapport (cours 8)
 
 ---
 
-## Rappel : où pratiquer légalement
+## Où s'entraîner légalement
 
-TryHackMe (guidé), HackTheBox (réaliste + Pro Labs AD), Root-Me (FR, bien vu des recruteurs français), PortSwigger Web Security Academy (web, gratuit), lab perso GOAD pour l'AD.
+TryHackMe (guidé), HackTheBox (réaliste, Pro Labs AD), Root-Me (français, bien vu des recruteurs), PortSwigger Web Security Academy (web, gratuit), et un lab GOAD local pour l'AD.

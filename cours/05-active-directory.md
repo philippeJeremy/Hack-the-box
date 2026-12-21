@@ -92,7 +92,7 @@ Forêt sevenkingdoms.local
 - Oublier que **casser un hash** peut prendre du temps / échouer : privilégier les chemins qui ne dépendent pas d'un mot de passe faible.
 
 ## Côté défense (Blue)
-Chaque attaque a une trace (repris du tableau de ton [`index` outils](../outils/index.md)) :
+Chaque attaque a une trace (repris du tableau de ton [`index` outils](../index.md)) :
 
 | Attaque | Trace clé |
 | --- | --- |

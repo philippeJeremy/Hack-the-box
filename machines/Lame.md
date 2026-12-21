@@ -4,7 +4,7 @@
 | --- | --- |
 | **Plateforme** | HackTheBox |
 | **OS** | Linux (Debian) |
-| **Difficulté** | Easy |
+| **Difficulté** | 🟢 Easy |
 | **Date** | 2026-09-26 |
 | **Vecteur** | Injection de commande via Samba (`username map script`) |
 | **CVE** | CVE-2007-2447 |

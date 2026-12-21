@@ -4,7 +4,7 @@
 | --- | --- |
 | **Plateforme** | HackTheBox |
 | **OS** | Windows Server 2019 (contrôleur de domaine) |
-| **Difficulté** | 🟡 Medium |
+| **Difficulté** | 🔴 Hard |
 | **Date** | 2026-10-04 |
 | **Vecteur** | `profiles$` (liste d'users) → **AS-REP roast** `support` → BloodHound **ForceChangePassword** `audit2020` → partage `forensic` (**dump LSASS**) → `svc_backup` → **SeBackupPrivilege** (NTDS.dit) → hash Administrator → PtH |
 | **CVE** | aucune — abus de configuration AD |

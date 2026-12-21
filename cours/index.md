@@ -31,13 +31,13 @@ Le fil rouge de tout le cursus : **entrer → comprendre → élever ses droits 
 | 1 | [Fondamentaux réseau](01-fondamentaux-reseau.md) | socle | nmap | 1 |
 | 2 | [Reconnaissance](02-reconnaissance.md) | entrer | nmap, smb, gobuster | 1-2 |
 | 3 | [Sécurité web](03-web.md) | entrer | burp | 3 |
-| 4 | [Exploitation](04-exploitation.md) | entrer | searchsploit, metasploit, reverse-shells | 4 |
+| 4 | [Exploitation](04-exploitation.md) | entrer | searchsploit, metasploit, reverse-shells | 1-2 |
 | 5 | [Active Directory](05-active-directory.md) | comprendre / se propager | bloodhound, ad-attacks, impacket, hashcat | 4 |
-| 6 | [Élévation de privilèges](06-privesc.md) | élever | linux-privesc, windows-privesc, gtfobins, lire-peas | 6 |
-| 7 | [Post-exploitation](07-post-exploitation.md) | se propager | impacket, file-transfer, reverse-shells | — |
-| 8 | [Reporting](08-reporting.md) | prouver | — | 8 |
-| 9 | [Blue Team / détection](09-blue-team.md) | détecter | wazuh-sysmon | 9 |
-| 10 | [Systèmes industriels / OT](10-ot-ics.md) | contexte indus | (ot-ics à venir) | 10 |
+| 6 | [Élévation de privilèges](06-privesc.md) | élever | linux-privesc, windows-privesc, gtfobins, lire-peas | 1-2 |
+| 7 | [Post-exploitation](07-post-exploitation.md) | se propager | impacket, file-transfer, reverse-shells, pivoting | 5-6 |
+| 8 | [Reporting](08-reporting.md) | prouver | — | toutes |
+| 9 | [Blue Team / détection](09-blue-team.md) | détecter | wazuh-sysmon | hors parcours |
+| 10 | [Systèmes industriels / OT](10-ot-ics.md) | contexte indus | (fiche ot-ics à venir) | 10 |
 
 **Bloc entreprise / cloud** (parcours 2 — à lire après le module 5, car ils réutilisent Kerberos/l'annuaire) :
 
